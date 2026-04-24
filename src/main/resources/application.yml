@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: backend-assignment
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/social_db
+    username: admin
+    password: admin
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 60000ms
+
+server:
+  port: 8080
+
+# Custom application properties
+app:
+  redis:
+    virality:
+      bot-reply-points: 1
+      human-like-points: 20
+      human-comment-points: 50
+    caps:
+      horizontal-limit: 100
+      vertical-limit: 20
+      cooldown-minutes: 10
+    notification:
+      cooldown-minutes: 15
+      sweep-interval-minutes: 5
